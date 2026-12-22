@@ -1,0 +1,64 @@
+# Broad on purpose: delete what the project doesn't need. If a file is missing from
+# `git status`, `git check-ignore -v <file>` shows which line hides it.
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Generated files, and private or very large ones (not backed up by git)
+out/
+private/
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.npm/
+.next/
+*.tsbuildinfo
+coverage/
+
+# Build output
+build/
+dist/
+
+# Terraform and Terragrunt. Commit .terraform.lock.hcl: it pins provider versions.
+.terraform/
+.terragrunt-cache/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.example.tfvars
+crash.log
+crash.*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
