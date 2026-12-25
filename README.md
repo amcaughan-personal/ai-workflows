@@ -1,15 +1,40 @@
-# repo-name
+# ai-workflows
 
-One or two sentences: what this is, and why it exists.
+AI agents that run on their own, on a schedule or when something happens, as jobs on Kubernetes.
 
-## Usage
+> **Planned.** There are no workflows here yet, only the repo's setup. The parts it builds on
+> exist and work: see [What it builds on](#what-it-builds-on).
 
-The shortest path from a fresh clone to seeing it work: what to install, what to run, what
-you should see.
+## The idea
 
-## Development
+A workflow is a narrow job for a small agent: read some files, work something out, write the
+result. Each one brings its own task and owns its own AWS resources, so it can be added, changed
+or removed without touching the others.
 
-How to test a change, and anything surprising about how it's put together.
+```
+schedule or event ──► Job on eks-platform ──► agent (self-hosted-ai's runner) ──► results in S3
+                                                 │
+                                                 └─► model: Bedrock first, then an open model
+                                                     on a GPU node that exists only while it runs
+```
+
+- **Any model.** A task never names where its model runs, so moving from Bedrock to a
+  self-hosted model is a setting, not a rewrite.
+- **Little to go wrong.** The agent can only list, read and write files in one S3 prefix. Nothing a
+  model writes is run as a command, and each job's AWS role limits it further.
+- **Nothing left running.** Jobs start when there's work, and their nodes go when it's done.
+
+## What it builds on
+
+| Repository | What it provides |
+|---|---|
+| [self-hosted-ai](https://github.com/amcaughan-personal/self-hosted-ai) | The agent and its container image, the model catalog, and a [drill](https://github.com/amcaughan-personal/self-hosted-ai/blob/main/docs/tasks.md) that compares models on the same tasks |
+| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | The cluster: a namespace and budget for this repo, nodes on demand, and AWS roles for its pods |
+
+## Roadmap
+
+1. A first workflow, as a Job using a model on Bedrock.
+2. The same workflow with a model server beside it in the pod, on a GPU node.
 
 ## Development environment
 
